@@ -55,7 +55,7 @@
                                 </li>
 
                                 <li class="mega__menu position-static">
-                                    <a class="headerarea__has__dropdown" href="">Community</a>
+                                    <a class="headerarea__has__dropdown" href="{{route('blog')}}">Community</a>
 
 
                                 </li>
@@ -91,7 +91,7 @@
 
                                 </li>
 
-                                <li><a class="headerarea__has__dropdown" href="{{ url('http://localhost:8501/') }}">Ask AI</a>
+                                <li><a class="headerarea__has__dropdown" href="{{ url('https://chatgpt.com/') }}">Ask AI</a>
                                 </li>
 
                             </ul>
