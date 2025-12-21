@@ -74,30 +74,49 @@
 
 
 
-                                    <form action="#">
-                                        <div class="login__form">
-                                            <label class="form__label">Username or email</label>
-                                            <input class="common__login__input" type="text" placeholder="Your username or email">
+                                    <form method="POST" action="{{ route('login') }}">
+                                        @csrf
 
+                                        <div class="login__form">
+                                            <label class="form__label">Email</label>
+                                            <input
+                                                class="common__login__input"
+                                                type="email"
+                                                name="email"
+                                                placeholder="Your email"
+                                                required
+                                            >
                                         </div>
+
                                         <div class="login__form">
                                             <label class="form__label">Password</label>
-                                            <input class="common__login__input" type="password" placeholder="Password">
-
+                                            <input
+                                                class="common__login__input"
+                                                type="password"
+                                                name="password"
+                                                placeholder="Password"
+                                                required
+                                            >
                                         </div>
+
                                         <div class="login__form d-flex justify-content-between flex-wrap gap-2">
                                             <div class="form__check">
-                                                <input id="forgot" type="checkbox">
-                                                <label for="forgot"> Remember me</label>
+                                                <input id="remember" type="checkbox" name="remember">
+                                                <label for="remember"> Remember me</label>
                                             </div>
+
                                             <div class="text-end login__form__link">
                                                 <a href="#">Forgot your password?</a>
                                             </div>
                                         </div>
+
                                         <div class="login__button">
-                                            <a class="default__button" href="#">Log In</a>
+                                            <button type="submit" class="default__button">
+                                                Log In
+                                            </button>
                                         </div>
                                     </form>
+
 
                                     <div class="login__social__option">
                                         <p>or Log-in with</p>
@@ -135,6 +154,16 @@
                                     <form id="reg-form" action="{{ route('register') }}" method="POST">
                                         @csrf
                                         <div class="row">
+                                            <div class="login__form">
+                                                <label class="form__label">Register As</label>
+                                                <select name="role" class="common__login__input" required>
+                                                    <option value="">Select role</option>
+                                                    <option value="student">Student</option>
+                                                    <option value="instructor">Instructor</option>
+                                                </select>
+                                            </div>
+
+
                                             <div class="col-xl-6">
                                                 <div class="login__form">
                                                     <label class="form__label">First Name</label>
@@ -189,7 +218,12 @@
                                         </div> --}}
                                         <div class="login__button">
                                             
-                                            <a href="#" class="default__button" onclick="document.getElementById('reg-form').submit();">Submit</a>
+                                        <div class="login__button">
+                                            <button type="submit" class="default__button">
+                                                Sign Up
+                                            </button>
+                                        </div>
+
                                         </div>
                                     </form>
                                 </div>
